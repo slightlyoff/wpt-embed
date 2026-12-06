@@ -15,7 +15,7 @@
  * - data sharing back-plane
  */
 let ver = `
-wpt-embed.js, 0.3.3
+wpt-embed.js, 0.3.4
 Copyright 2024-2026
 Alex Russell -- infrequently.org
 Released under the MIT license.
@@ -197,7 +197,6 @@ class WPTEmbed extends HTMLElement {
   }
 
   :host {
-
     --wpt-image-width: var(--image-width, 100px);
     --wpt-progress-line-color: transparent;
     --wpt-progress-line-width: 0px;
@@ -371,7 +370,7 @@ class WPTEmbed extends HTMLElement {
     padding: 1em;
   }
 
-  :host > div.hidden { 
+  #root > div.hidden { 
     display: none;
     margin: 0;
     padding: 0;
