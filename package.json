@@ -1,6 +1,6 @@
 {
   "name": "@slightlyoff/wpt-embed",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Scripts and Web Components for capturing and displaying WPT traces in a blog",
   "main": "",
   "author": "Alex Russell",
@@ -25,14 +25,14 @@
     "build": "./build.sh"
   },
   "devDependencies": {
-    "esbuild": "^0.25.10",
-    "lightningcss": "^1.30.2"
+    "esbuild": "^0.25.12",
+    "lightningcss": "^1.33.0"
   },
   "dependencies": {
     "commander": "^12.1.0",
     "dotenv": "^16.6.1",
     "ora": "^8.2.0",
-    "sharp": "^0.34.4",
+    "sharp": "^0.34.5",
     "webpagetest": "^0.7.6"
   },
   "keywords": [
