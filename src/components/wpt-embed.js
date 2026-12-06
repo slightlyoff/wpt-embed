@@ -197,7 +197,6 @@ class WPTEmbed extends HTMLElement {
   }
 
   :host {
-    timeline-scope: --wpt-embed-scroller;
 
     --wpt-image-width: var(--image-width, 100px);
     --wpt-progress-line-color: transparent;
@@ -230,12 +229,12 @@ class WPTEmbed extends HTMLElement {
     * 
     **/
 
-  :host {
+  #root {
     display: flex;
     flex-direction: column;
   }
 
-  :host > div {
+  #root > div {
     width: 100%;
     margin: var(--wpt-section-padding);
 
@@ -260,6 +259,10 @@ class WPTEmbed extends HTMLElement {
     padding: 0;
   }
 
+  #root{
+    timeline-scope: --wpt-embed-scroller;
+  }
+
   /**************
     * 
     * Filmstrip section
@@ -271,7 +274,6 @@ class WPTEmbed extends HTMLElement {
     display: block;
     position: relative;
     scrollbar-gutter: stable;
-
     scroll-timeline-axis: x;
     scroll-timeline-name: --wpt-embed-scroller;
   }
@@ -602,20 +604,22 @@ class WPTEmbed extends HTMLElement {
   // TODO: make plugin-based.
 
   static template = templateFor(`
-  <div id="filmstrip" part="filmstrip">
-    <table id="main-table">
-      <tbody>
-        <tr id="timing"></tr>
-      </tbody>
-    </table>
+  <div id="root">
+    <div id="filmstrip" part="filmstrip">
+      <table id="main-table">
+        <tbody>
+          <tr id="timing"></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="waterfall" part="waterfall" class="hidden"></div>
+    <div id="connections" part="connections" class="hidden"></div>
+    <div id="breakdown" part="breakdown" class="hidden"></div>
+    <div id="compare" part="compare" class="hidden"></div>
+    <div id="crux" part="crux" class="hidden"></div>
+    <div id="gif" part="gif" class="hidden"></div>
+    <div id="video" part="video" class="hidden"></div>
   </div>
-  <div id="waterfall" part="waterfall" class="hidden"></div>
-  <div id="connections" part="connections" class="hidden"></div>
-  <div id="breakdown" part="breakdown" class="hidden"></div>
-  <div id="compare" part="compare" class="hidden"></div>
-  <div id="crux" part="crux" class="hidden"></div>
-  <div id="gif" part="gif" class="hidden"></div>
-  <div id="video" part="video" class="hidden"></div>
   `);
 
   static tagName = "wpt-embed";
@@ -825,7 +829,8 @@ class WPTEmbed extends HTMLElement {
     }
 
     if(this.#order.length) {
-      this.shadowRoot.prepend(
+      // this.shadowRoot.prepend(
+      this.byId("root").prepend(
         ...(this.#order.map((id) => this.byId(id)))
       );
     }
@@ -1544,8 +1549,13 @@ class WPTTest extends HTMLElement {
     // TODO: set captions and alt
 
     iObs.observe(v);
-    v.addEventListener("io-visibilitychange", (e) => {
-      v[ (e.detail.intersecting) ? "play" : "pause" ]();
+    v.addEventListener("io-visibilitychange", async (e) => {
+      try {
+        await v[ (e.detail.intersecting) ? "play" : "pause" ]();
+      } catch(ex) {
+        // squelch
+        // console.error(ex);
+      }
     });
   }
 
