@@ -15,8 +15,8 @@
  * - data sharing back-plane
  */
 let ver = `
-wpt-embed.js, 0.3.0
-Copyright 2024-2025
+wpt-embed.js, 0.3.3
+Copyright 2024-2026
 Alex Russell -- infrequently.org
 Released under the MIT license.
 
